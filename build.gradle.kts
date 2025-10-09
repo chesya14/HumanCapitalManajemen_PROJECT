@@ -1,21 +1,24 @@
 plugins {
-    kotlin("jvm") version "2.2.0"
+    kotlin("jvm") version "1.9.0"
+    application
 }
-
-group = "org.example"
-version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
+    implementation(kotlin("stdlib"))
     testImplementation(kotlin("test"))
 }
 
-tasks.test {
-    useJUnitPlatform()
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
 }
-kotlin {
-    jvmToolchain(24)
+
+application {
+    // Pastikan ini sesuai dengan file Main kamu
+    mainClass.set("hcm.MainKt")
 }
