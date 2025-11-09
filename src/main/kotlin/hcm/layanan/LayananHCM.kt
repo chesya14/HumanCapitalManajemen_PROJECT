@@ -4,6 +4,7 @@ import org.example.hcm.model.*
 import org.example.hcm.model.enums.*
 import org.example.hcm.repository.*
 import org.example.hcm.kebijakan.*
+import java.time.LocalDate
 
 class LayananHCM {
     private val daftarKaryawan = mutableMapOf<String, Karyawan>()
@@ -18,7 +19,7 @@ class LayananHCM {
         val id = "K${(100..999).random()}"
         val karyawan = Karyawan(id, nama, email, jabatan, departemen, 12)
         daftarKaryawan[id] = karyawan
-        daftarSaldoCuti[id] = SaldoCuti(id, 2025, 12)
+        daftarSaldoCuti[id] = SaldoCuti(id, LocalDate.now().year, 12)
         repoKaryawan.simpan(karyawan)
         return karyawan
     }
@@ -28,8 +29,9 @@ class LayananHCM {
     fun lihatSemuaKaryawan(): List<Karyawan> = daftarKaryawan.values.toList()
 
     fun ajukanCuti(idKaryawan: String, jenis: JenisCuti, mulai: String, selesai: String, alasan: String): PermohonanCuti {
+        val karyawan = daftarKaryawan[idKaryawan] ?: throw IllegalArgumentException("Karyawan tidak ditemukan")
         val idPermohonan = "P${(1000..9999).random()}"
-        val permohonan = PermohonanCuti(idPermohonan, idKaryawan, jenis, mulai, selesai, alasan, StatusCuti.MENUNGGU, "2025-10-09")
+        val permohonan = PermohonanCuti(idPermohonan, idKaryawan, jenis, mulai, selesai, alasan, StatusCuti.MENUNGGU, LocalDate.now().toString())
         daftarPermohonan.add(permohonan)
         return permohonan
     }
@@ -58,9 +60,8 @@ class LayananHCM {
         daftarPermohonan.find { it.id == idPermohonan }?.tolak(alasan)
     }
 
-    fun riwayatCuti(idKaryawan: String): List<PermohonanCuti> {
-        return daftarPermohonan.filter { it.idKaryawan == idKaryawan }
-    }
+    fun riwayatCuti(karyawan: Karyawan): List<PermohonanCuti> =
+        daftarPermohonan.filter { it.idKaryawan == karyawan.id }
 
     fun hitungSaldoCuti(idKaryawan: String): SaldoCuti? = daftarSaldoCuti[idKaryawan]
 }

@@ -1,0 +1,542 @@
+{
+	"info": {
+		"_postman_id": "8e9d1f0c-4d9d-4b08-b6d1-8c8a4d0b2d3e",
+		"name": "Human Capital Management API",
+		"description": "Comprehensive API collection for testing Human Capital Management system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12345678"
+	},
+	"item": [
+		{
+			"name": "Karyawan",
+			"item": [
+				{
+					"name": "Get All Karyawan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/karyawan",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"karyawan"
+							]
+						},
+						"description": "Retrieve all employee records from the system"
+					},
+					"response": [
+						{
+							"name": "Get All Karyawan - Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/karyawan",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"karyawan"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"id\": \"K123\",\n    \"nama\": \"Budi Santoso\",\n    \"email\": \"budi.santoso@company.com\",\n    \"jabatan\": \"Software Engineer\",\n    \"departemen\": \"Engineering\",\n    \"saldoCuti\": 12\n  },\n  {\n    \"id\": \"K456\",\n    \"nama\": \"Siti Aminah\",\n    \"email\": \"siti.aminah@company.com\",\n    \"jabatan\": \"HR Manager\",\n    \"departemen\": \"Human Resources\",\n    \"saldoCuti\": 10\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Create Karyawan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"email\": \"budi.santoso@company.com\",\n  \"jabatan\": \"Software Engineer\",\n  \"departemen\": \"Engineering\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/karyawan",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"karyawan"
+							]
+						},
+						"description": "Add a new employee to the system",
+						"event": [
+							{
+								"listen": "test",
+								"script": {
+									"exec": [
+										"// Extract employee ID from response and set as environment variable",
+										"var responseJson = pm.response.json();",
+										"if(responseJson.karyawan && responseJson.karyawan.id) {",
+										"    pm.environment.set(\"karyawanId\", responseJson.karyawan.id);",
+										"    console.log('Set karyawanId to: ' + responseJson.karyawan.id);",
+										"}"
+									],
+									"type": "text/javascript"
+								}
+							}
+						]
+					},
+					"response": [
+						{
+							"name": "Create Karyawan - Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"email\": \"budi.santoso@company.com\",\n  \"jabatan\": \"Software Engineer\",\n  \"departemen\": \"Engineering\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/karyawan",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"karyawan"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"status\": \"berhasil\",\n  \"karyawan\": {\n    \"id\": \"K123\",\n    \"nama\": \"Budi Santoso\",\n    \"email\": \"budi.santoso@company.com\",\n    \"jabatan\": \"Software Engineer\",\n    \"departemen\": \"Engineering\",\n    \"saldoCuti\": 12\n  }\n}"
+						},
+						{
+							"name": "Create Karyawan - Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nama\": \"\",\n  \"email\": \"invalid-email\",\n  \"jabatan\": \"Engineer\",\n  \"departemen\": \"IT\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/karyawan",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"karyawan"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Format data tidak valid: ...\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Employee management endpoints"
+		},
+		{
+			"name": "Cuti",
+			"item": [
+				{
+					"name": "Ajukan Cuti",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idKaryawan\": \"K123\",\n  \"jenisCuti\": \"TAHUNAN\",\n  \"tanggalMulai\": \"2024-12-20\",\n  \"tanggalSelesai\": \"2024-12-25\",\n  \"alasan\": \"Libur Natal dan Tahun Baru\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/cuti/ajukan",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"cuti",
+								"ajukan"
+							]
+						},
+						"description": "Submit a leave request for an employee",
+						"event": [
+							{
+								"listen": "test",
+								"script": {
+									"exec": [
+										"// Extract leave request ID from response and set as environment variable",
+										"if(pm.response.code === 200) {",
+										"    var responseJson = pm.response.json();",
+										"    if(responseJson.id) {",
+										"        pm.environment.set(\"cutiId\", responseJson.id);",
+										"        console.log('Set cutiId to: ' + responseJson.id);",
+										"    }",
+										"}"
+									],
+									"type": "text/javascript"
+								}
+							}
+						]
+					},
+					"response": [
+						{
+							"name": "Ajukan Cuti - Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"idKaryawan\": \"K123\",\n  \"jenisCuti\": \"TAHUNAN\",\n  \"tanggalMulai\": \"2024-12-20\",\n  \"tanggalSelesai\": \"2024-12-25\",\n  \"alasan\": \"Libur Natal dan Tahun Baru\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cuti/ajukan",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"cuti",
+										"ajukan"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"P1234\",\n  \"idKaryawan\": \"K123\",\n  \"jenisCuti\": \"TAHUNAN\",\n  \"tanggalMulai\": \"2024-12-20\",\n  \"tanggalSelesai\": \"2024-12-25\",\n  \"alasan\": \"Libur Natal dan Tahun Baru\",\n  \"status\": \"MENUNGGU\",\n  \"tanggalDiajukan\": \"2024-11-06\"\n}"
+						},
+						{
+							"name": "Ajukan Cuti - Employee Not Found",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"idKaryawan\": \"K999\",\n  \"jenisCuti\": \"SAKIT\",\n  \"tanggalMulai\": \"2024-12-20\",\n  \"tanggalSelesai\": \"2024-12-21\",\n  \"alasan\": \"Sakit flu\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cuti/ajukan",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"cuti",
+										"ajukan"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Karyawan tidak ditemukan\"\n}"
+						},
+						{
+							"name": "Ajukan Cuti - Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"idKaryawan\": \"\",\n  \"jenisCuti\": \"\",\n  \"tanggalMulai\": \"\",\n  \"tanggalSelesai\": \"\",\n  \"alasan\": \"\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cuti/ajukan",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"cuti",
+										"ajukan"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Data tidak valid: ...\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Cuti History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/cuti/riwayat/K123",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"cuti",
+								"riwayat",
+								"K123"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "K123",
+									"description": "Employee ID to get leave history for"
+								}
+							]
+						},
+						"description": "Get leave history for a specific employee"
+					},
+					"response": [
+						{
+							"name": "Get Cuti History - Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/cuti/riwayat/K123",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"cuti",
+										"riwayat",
+										"K123"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"id\": \"P1234\",\n    \"idKaryawan\": \"K123\",\n    \"jenisCuti\": \"TAHUNAN\",\n    \"tanggalMulai\": \"2024-12-20\",\n    \"tanggalSelesai\": \"2024-12-25\",\n    \"alasan\": \"Libur Natal dan Tahun Baru\",\n    \"status\": \"DISETUJUI\",\n    \"tanggalDiajukan\": \"2024-11-06\"\n  },\n  {\n    \"id\": \"P5678\",\n    \"idKaryawan\": \"K123\",\n    \"jenisCuti\": \"SAKIT\",\n    \"tanggalMulai\": \"2024-10-10\",\n    \"tanggalSelesai\": \"2024-10-12\",\n    \"alasan\": \"Sakit demam\",\n    \"status\": \"MENUNGGU\",\n    \"tanggalDiajukan\": \"2024-10-08\"\n  }\n]"
+						},
+						{
+							"name": "Get Cuti History - Employee Not Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/cuti/riwayat/K999",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"cuti",
+										"riwayat",
+										"K999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Karyawan dengan ID K999 tidak ditemukan\"\n}"
+						},
+						{
+							"name": "Get Cuti History - Bad Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/cuti/riwayat/",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"port": "{{port}}",
+									"path": [
+										"cuti",
+										"riwayat",
+										""
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"ID karyawan harus diisi\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Leave management endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "host",
+			"value": "localhost"
+		},
+		{
+			"key": "port",
+			"value": "8081"
+		},
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081"
+		}
+	]
+}

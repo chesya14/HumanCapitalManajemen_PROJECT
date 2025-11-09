@@ -1,28 +1,22 @@
-package org.example
+package org.example.hcm
 
-import org.example.hcm.layanan.LayananHCM
-import org.example.hcm.model.enums.*
+import io.ktor.server.application.*
+import io.ktor.server.engine.*
+import io.ktor.server.netty.*
+import io.ktor.server.plugins.contentnegotiation.*
+import io.ktor.serialization.kotlinx.json.*
+import io.ktor.server.routing.*
+import org.example.hcm.routes.hcmRoutes
 
 fun main() {
-    println("=== SISTEM HUMAN CAPITAL MANAGEMENT ===\n")
+    embeddedServer(Netty, port = 8080, host = "0.0.0.0") {
+        install(ContentNegotiation) {
+            json()
+        }
 
-    val layanan = LayananHCM()
-
-    val k1 = layanan.daftarkanKaryawan("Ani", "ani@hcm.com", "Staff HR", "HRD")
-    val k2 = layanan.daftarkanKaryawan("Budi", "budi@hcm.com", "Teknisi", "Engineering")
-
-    println("Data Karyawan:")
-    layanan.lihatSemuaKaryawan().forEach { println(it.info()) }
-
-    println("\n=== Pengajuan Cuti ===")
-    val c1 = layanan.ajukanCuti(k1.id, JenisCuti.TAHUNAN, "2025-10-10", "2025-10-12", "Liburan keluarga")
-    val c2 = layanan.ajukanCuti(k2.id, JenisCuti.SAKIT, "2025-10-09", "2025-10-09", "Sakit flu")
-
-    layanan.setujuiCuti(c1.id)
-    layanan.setujuiCuti(c2.id)
-
-    println("\n=== Riwayat Cuti Ani ===")
-    layanan.riwayatCuti(k1.id).forEach { println(it.info()) }
-
-    println("\n=== Sisa Cuti Ani: ${layanan.hitungSaldoCuti(k1.id)?.tersisa} hari ===")
+        routing {
+            // Semua endpoint API HCM dikelompokkan di sini
+            hcmRoutes()
+        }
+    }.start(wait = true)
 }
