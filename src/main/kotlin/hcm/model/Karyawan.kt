@@ -1,6 +1,9 @@
 package org.example.hcm.model
 
-class Karyawan(
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class Karyawan(
     val id: String,
     val nama: String,
     val email: String,

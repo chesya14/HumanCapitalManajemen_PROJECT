@@ -9,7 +9,7 @@ import io.ktor.server.routing.*
 import org.example.hcm.routes.hcmRoutes
 
 fun main() {
-    embeddedServer(Netty, port = 8080, host = "0.0.0.0") {
+    embeddedServer(Netty, port = 8080, host = "localhost") {
         install(ContentNegotiation) {
             json()
         }

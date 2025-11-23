@@ -1,12 +1,14 @@
 package org.example.hcm.model
 
+import kotlinx.serialization.Serializable
 import org.example.hcm.model.enums.*
 import org.example.hcm.model.enums.JenisCuti
 import org.example.hcm.model.enums.StatusCuti
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-class PermohonanCuti(
+@Serializable
+data class PermohonanCuti(
     val id: String,
     val idKaryawan: String,
     val jenisCuti: JenisCuti,
