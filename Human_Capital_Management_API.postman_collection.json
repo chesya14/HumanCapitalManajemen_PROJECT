@@ -1,0 +1,182 @@
+{
+	"info": {
+		"_postman_id": "8e9d1f0c-4d9d-4b08-b6d1-8c8a4d0b2d3e",
+		"name": "Human Capital Management API",
+		"description": "Comprehensive API collection for testing Human Capital Management system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12345678"
+	},
+	"item": [
+		{
+			"name": "Karyawan",
+			"item": [
+				{
+					"name": "Get All Karyawan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/karyawan",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"karyawan"
+							]
+						},
+						"description": "Retrieve all employee records from the system"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Karyawan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"email\": \"budi.santoso@company.com\",\n  \"jabatan\": \"Software Engineer\",\n  \"departemen\": \"Engineering\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/karyawan",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"karyawan"
+							]
+						},
+						"description": "Add a new employee to the system"
+					},
+					"response": []
+				}
+			],
+			"description": "Employee management endpoints"
+		},
+		{
+			"name": "Cuti",
+			"item": [
+				{
+					"name": "Ajukan Cuti",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idKaryawan\": \"K123\",\n  \"jenisCuti\": \"TAHUNAN\",\n  \"tanggalMulai\": \"2024-12-20\",\n  \"tanggalSelesai\": \"2024-12-25\",\n  \"alasan\": \"Libur Natal dan Tahun Baru\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/cuti/ajukan",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"cuti",
+								"ajukan"
+							]
+						},
+						"description": "Submit a leave request for an employee"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Cuti History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/cuti/riwayat/K123",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"cuti",
+								"riwayat",
+								"K123"
+							]
+						},
+						"description": "Get leave history for a specific employee"
+					},
+					"response": []
+				}
+			],
+			"description": "Leave management endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "host",
+			"value": "localhost"
+		},
+		{
+			"key": "port",
+			"value": "8081"
+		},
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081"
+		}
+	]
+}
